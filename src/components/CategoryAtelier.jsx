@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import {
   Beaker,
   Check,
-  ChefHat,
   Layers,
   MessageCircle,
   Plus,
@@ -273,7 +272,9 @@ export default function CategoryAtelier({
               <div
                 className={`lab-flavour-strip ${
                   visibleFlavours.length > 5 ? 'lab-flavour-strip--dense' : ''
-                }`}
+                } ${
+                  visibleFlavours.length > 10 ? 'lab-flavour-strip--scroll' : ''
+                }`.trim()}
               >
                 <button
                   type="button"
@@ -391,28 +392,7 @@ export default function CategoryAtelier({
                 </div>
               </>
             ) : (
-              <div className="lab-results-box">
-                <div
-                  className="lab-label"
-                  style={{ marginBottom: '0.55rem' }}
-                >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                    <ChefHat size={14} />
-                    Serving &amp; Café Usage
-                  </span>
-                  <span>{product.badge}</span>
-                </div>
-
-                <p
-                  style={{
-                    margin: '0 0 0.8rem',
-                    fontSize: '0.9rem',
-                    color: 'var(--brown-900)',
-                  }}
-                >
-                  {product.usageNote}
-                </p>
-
+              <div className="lab-results-box lab-results-box--tags-only">
                 <div className="lab-highlights-row">
                   {product.highlights.map((tag) => (
                     <span key={tag} className="modal-highlight-tag">

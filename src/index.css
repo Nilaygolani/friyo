@@ -953,6 +953,27 @@ a {
   gap: 0.42rem;
 }
 
+.lab-flavour-strip.lab-flavour-strip--scroll {
+  max-height: 164px;
+  overflow-y: auto;
+  align-content: flex-start;
+  padding: 0.55rem;
+  background: var(--bg-cream-soft);
+  border: 1px solid var(--brown-200);
+  border-radius: var(--radius-sm);
+  scrollbar-width: thin;
+  scrollbar-color: var(--brown-300) transparent;
+}
+
+.lab-flavour-strip.lab-flavour-strip--scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lab-flavour-strip.lab-flavour-strip--scroll::-webkit-scrollbar-thumb {
+  background: var(--brown-300);
+  border-radius: 999px;
+}
+
 .swatch-pill {
   display: inline-flex;
   align-items: center;
@@ -1021,6 +1042,10 @@ a {
   border: 1px solid var(--brown-200);
   border-radius: var(--radius-sm);
   padding: 1rem 1.15rem;
+}
+
+.lab-results-box.lab-results-box--tags-only {
+  padding: 0.72rem 0.95rem;
 }
 
 .lab-ing-grid {
@@ -2625,9 +2650,18 @@ a {
     grid-template-rows: repeat(2, auto);
     grid-auto-columns: max-content;
     gap: 0.48rem;
+    max-height: none;
+    overflow-y: visible;
     overflow-x: auto;
     padding: 0.1rem 0 0.5rem;
+    background: transparent;
+    border: none;
+    border-radius: 0;
     scrollbar-width: none;
+  }
+
+  .lab-results-box.lab-results-box--tags-only {
+    padding: 0.72rem 0.85rem;
   }
 
   .swatch-pill {
