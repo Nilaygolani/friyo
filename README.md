@@ -13,14 +13,6 @@ A clean, responsive React + Vite showcase website for **Friyo**, styled in a war
 - **All-in-One & Individual Flavour Photos (`src/assets/flavours/`):** Choosing `All` shows the full assortment photograph from `Product Catalogue (A4).pdf`, while selecting any of the **102 individual flavours** switches the showcase image to that specific isolated flavour.
 - **Multi-Item Enquiry Tray (`EnquiryTray.jsx`):** Shortlist multiple products & flavours (`Add to Enquiry Tray`) without checkout or prices, and send one consolidated enquiry straight to WhatsApp.
 
-## Configure Your WhatsApp Number
-
-Open `src/config/whatsapp.js` and replace `YAHA_APNA_NUMBER_LIKHO` with your WhatsApp business number (country code + mobile number, without `+` or spaces):
-
-```js
-// Example for India (+91): "919876543210"
-export const WHATSAPP_NUMBER = '919876543210';
-```
 
 ## Tech Stack
 
@@ -30,7 +22,7 @@ export const WHATSAPP_NUMBER = '919876543210';
 
 ## Project Structure
 
-```text
+```textS
 ├── index.html
 ├── package.json
 ├── vite.config.js
