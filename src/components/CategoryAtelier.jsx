@@ -250,7 +250,12 @@ export default function CategoryAtelier({
             <div>
               <div className="lab-label">
                 <span>2. Select Flavour (Photo Updates Live)</span>
-                <span>{product.flavours.length} Available</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                  {visibleFlavours.length > 3 && (
+                    <span className="mobile-swipe-hint">Swipe →</span>
+                  )}
+                  <span>{product.flavours.length} Available</span>
+                </span>
               </div>
 
               {product.id === 'spreads-and-fillings' && (
@@ -270,7 +275,11 @@ export default function CategoryAtelier({
                 </div>
               )}
 
-              <div className="lab-flavour-strip">
+              <div
+                className={`lab-flavour-strip ${
+                  visibleFlavours.length > 5 ? 'lab-flavour-strip--dense' : ''
+                }`}
+              >
                 <button
                   type="button"
                   className={`swatch-pill ${isAllSelected ? 'active' : ''}`}
@@ -407,7 +416,7 @@ export default function CategoryAtelier({
                   {product.usageNote}
                 </p>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                <div className="lab-highlights-row">
                   {product.highlights.map((tag) => (
                     <span key={tag} className="modal-highlight-tag">
                       {tag}
@@ -417,7 +426,7 @@ export default function CategoryAtelier({
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+            <div className="lab-actions-row">
               <button
                 type="button"
                 className={`btn btn-outline-brown ${isInTray ? 'in-tray' : ''}`}
@@ -430,7 +439,6 @@ export default function CategoryAtelier({
               <button
                 type="button"
                 className="btn btn-primary"
-                style={{ flex: 1 }}
                 onClick={handleEnquiry}
               >
                 <MessageCircle size={17} />

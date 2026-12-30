@@ -886,6 +886,26 @@ a {
   color: var(--brown-900);
 }
 
+.mobile-swipe-hint {
+  display: none;
+}
+
+.lab-highlights-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lab-actions-row {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.lab-actions-row .btn-primary {
+  flex: 1;
+}
+
 /* Right Porcelain Calculator Panel */
 .lab-panel {
   background: var(--bg-white);
@@ -2247,7 +2267,12 @@ a {
   .spreads-atelier,
   .enquiry-panel,
   .modal-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atelier-hero-grid > *,
+  .lab-shell > * {
+    min-width: 0;
   }
 
   .products-grid,
@@ -2264,7 +2289,38 @@ a {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
+  .container {
+    width: min(1260px, calc(100% - 1.35rem));
+  }
+
+  .lab-panel > * {
+    min-width: 0;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .navbar-inner {
+    min-height: 66px;
+  }
+
+  .logo-medallion {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand-name {
+    font-size: 1.34rem;
+  }
+
+  .brand-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.09em;
+  }
+
   .nav-links,
   .nav-actions .btn,
   .nav-actions .nav-enquiry-btn {
@@ -2273,32 +2329,439 @@ a {
 
   .mobile-menu-btn {
     display: inline-flex;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
   }
 
-  .products-grid,
-  .category-jump-grid,
-  .why-bento,
-  .form-row,
-  .footer-grid {
-    grid-template-columns: 1fr;
+  .mobile-drawer {
+    padding: 0.75rem 1rem 1.25rem;
+    gap: 0.35rem;
   }
 
+  .mobile-drawer .nav-link {
+    padding: 0.72rem 0.25rem;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--brown-100);
+  }
+
+  .mobile-drawer .btn {
+    margin-top: 0.65rem;
+    width: 100%;
+    padding: 0.92rem 1.2rem;
+    font-size: 0.96rem;
+  }
+
+  /* Hero Mobile Experience */
   .atelier-hero {
-    padding: 2.2rem 0 0;
+    padding: 1.5rem 0 0;
   }
 
   .atelier-hero-grid {
-    padding-bottom: 2.4rem;
+    gap: 1.45rem;
+    padding-bottom: 1.85rem;
   }
 
-  .lab-shell,
-  .spreads-atelier,
+  .hero-crest-row {
+    gap: 0.72rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .logo-medallion--lg {
+    width: 54px;
+    height: 54px;
+  }
+
+  .hero-atelier-title {
+    font-size: clamp(2rem, 8.1vw, 2.5rem);
+    line-height: 1.1;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-atelier-desc {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+    gap: 0.68rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.92rem 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .hero-metrics {
+    gap: 0.5rem;
+    padding-top: 1.1rem;
+  }
+
+  .hero-metrics > div {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 0.65rem 0.42rem;
+    text-align: center;
+  }
+
+  .hero-metric-val {
+    font-size: 1.35rem;
+  }
+
+  .hero-metric-lbl {
+    font-size: 0.74rem;
+    line-height: 1.26;
+    margin-top: 0.22rem;
+  }
+
+  .hero-arch-frame {
+    padding: 0.5rem;
+    border-radius: 22px;
+  }
+
+  .hero-arch-inner {
+    border-radius: 17px;
+  }
+
+  .hero-hotspot-row {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0.15rem 0 0.35rem;
+    margin-top: 0.85rem;
+  }
+
+  .hero-hotspot-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hotspot-pill {
+    flex-shrink: 0;
+    padding: 0.52rem 0.92rem;
+    font-size: 0.82rem;
+  }
+
+  .hero-wave {
+    height: 34px;
+  }
+
+  .marquee-band {
+    padding: 0.75rem 0;
+  }
+
+  .marquee-item {
+    font-size: 0.94rem;
+  }
+
+  /* 2x2 Bento Quick-Jump Grid on Mobile */
+  .category-jump-strip {
+    padding: 0.95rem 0;
+  }
+
+  .category-jump-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.62rem;
+  }
+
+  .category-jump-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.88rem;
+    border-radius: 14px;
+  }
+
+  .category-jump-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .category-jump-title {
+    font-size: 0.88rem;
+    line-height: 1.25;
+  }
+
+  .category-jump-meta {
+    font-size: 0.74rem;
+    line-height: 1.3;
+    margin-top: 0.15rem;
+  }
+
+  /* Mobile Category Atelier Studios */
+  .lab-section {
+    padding: 1.6rem 0;
+  }
+
+  .lab-shell {
+    padding: 1.15rem 0.95rem;
+    gap: 1.05rem;
+    border-radius: 22px;
+    overflow: clip;
+  }
+
+  .lab-left {
+    gap: 0.85rem;
+  }
+
+  .lab-title {
+    font-size: clamp(1.52rem, 6.3vw, 1.95rem);
+    margin: 0.55rem 0 0.45rem;
+  }
+
+  .lab-desc {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .lab-photo-thumb {
+    order: 2;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+  }
+
+  .flavour-orb-card {
+    order: 3;
+    padding: 0.7rem 0.88rem;
+    gap: 0.85rem;
+    border-radius: 14px;
+  }
+
+  .flavour-orb {
+    width: 54px;
+    height: 54px;
+    border-width: 2.5px;
+  }
+
+  .flavour-orb-meta strong {
+    font-size: 0.96rem;
+  }
+
+  .flavour-orb-meta span {
+    font-size: 0.78rem;
+  }
+
+  .lab-panel {
+    padding: 1.1rem 0.95rem;
+    gap: 1rem;
+    border-radius: 16px;
+  }
+
+  .lab-single-product-title {
+    font-size: 1.32rem;
+  }
+
+  .lab-product-desc {
+    font-size: 0.9rem;
+    line-height: 1.52;
+  }
+
+  .mobile-swipe-hint {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--brown-500);
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  .lab-product-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.5rem;
+    padding: 0.1rem 0 0.45rem;
+    margin-bottom: 0.45rem;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .lab-product-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lab-product-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.56rem 0.96rem;
+    font-size: 0.86rem;
+    border-radius: 11px;
+    scroll-snap-align: start;
+  }
+
+  .lab-subfilter-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.45rem;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+  }
+
+  .lab-subfilter-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mood-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.44rem 0.88rem;
+    font-size: 0.82rem;
+  }
+
+  .lab-flavour-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.48rem;
+    padding: 0.1rem 0 0.45rem;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .lab-flavour-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lab-flavour-strip.lab-flavour-strip--dense {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: max-content;
+    gap: 0.48rem;
+    overflow-x: auto;
+    padding: 0.1rem 0 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .swatch-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.84rem;
+    scroll-snap-align: start;
+  }
+
+  .lab-mode-row {
+    flex-wrap: wrap;
+  }
+
+  .lab-mode-btn {
+    min-height: 44px;
+    font-size: 0.86rem;
+  }
+
+  .lab-results-box {
+    padding: 0.95rem;
+  }
+
+  .lab-ing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .lab-ing-val {
+    font-size: 1.15rem;
+  }
+
+  .lab-ing-name {
+    font-size: 0.78rem;
+  }
+
+  .lab-actions-row {
+    flex-direction: column;
+    gap: 0.62rem;
+  }
+
+  .lab-actions-row .btn {
+    width: 100%;
+    flex: none;
+    padding: 0.92rem 1.1rem;
+    font-size: 0.94rem;
+  }
+
+  /* Why Friyo & Enquiry Form Mobile */
+  .why-section {
+    padding: 2.6rem 0;
+  }
+
+  .section-title {
+    font-size: clamp(1.65rem, 6.4vw, 2.05rem);
+  }
+
+  .section-subtitle {
+    font-size: 0.96rem;
+  }
+
+  .why-bento {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-top: 1.45rem;
+  }
+
+  .why-card {
+    padding: 1.3rem 1.15rem;
+  }
+
+  .enquiry-section {
+    padding: 2.6rem 0;
+  }
+
   .enquiry-panel {
-    padding: 1.45rem;
+    padding: 1.2rem 0.95rem;
+    gap: 1.3rem;
+    border-radius: 20px;
+  }
+
+  .enquiry-form {
+    padding: 1.1rem;
+    border-radius: 14px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px;
+    padding: 0.78rem 0.9rem;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
   }
 
   .modal-content {
     padding: 1.25rem;
+  }
+
+  /* Footer & Floating Buttons Mobile */
+  .footer {
+    padding: 2.8rem 0 5.5rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.85rem;
+  }
+
+  .footer .btn-gold {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .floating-stack {
+    right: 0.95rem;
+    bottom: 0.95rem;
   }
 
   .floating-wa {
