@@ -2790,16 +2790,9 @@ a {
     border-radius: 14px;
   }
 
-  .flavour-orb-card {
+  .flavour-orb-card,
+  .lab-brand-stage {
     display: none;
-  }
-
-  .lab-right {
-    gap: 0.72rem;
-  }
-
-  .lab-animated-logo {
-    --friyo-logo-size: 58px;
   }
 
   .lab-panel {
