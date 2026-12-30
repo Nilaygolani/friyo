@@ -7,6 +7,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { getFlavourSwatch } from '../data/products';
+import AnimatedFriyoLogo from './AnimatedFriyoLogo';
 
 const ALL_FLAVOURS_KEY = '__ALL__';
 
@@ -212,8 +213,18 @@ export default function CategoryAtelier({
             </div>
           </div>
 
-          {/* Right Crisp Porcelain White Interactive Control Card */}
-          <div className="lab-panel">
+          {/* Right Column: Live-Drawing Logo Showcase + White Interactive Card */}
+          <div className="lab-right">
+            <div className="lab-brand-stage">
+              <div className="lab-brand-rule" aria-hidden="true">
+                <span>Friyo Craft Atelier</span>
+                <i />
+              </div>
+              <AnimatedFriyoLogo size={76} className="lab-animated-logo" />
+            </div>
+
+            {/* Right Crisp Porcelain White Interactive Control Card */}
+            <div className="lab-panel">
             <div>
               <div className="lab-label lab-label--mobile-hide">
                 <span>
@@ -412,6 +423,7 @@ export default function CategoryAtelier({
                 <MessageCircle size={17} />
                 Enquiry Now on WhatsApp
               </button>
+            </div>
             </div>
           </div>
         </div>
