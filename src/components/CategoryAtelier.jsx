@@ -216,7 +216,7 @@ export default function CategoryAtelier({
           {/* Right Crisp Porcelain White Interactive Control Card */}
           <div className="lab-panel">
             <div>
-              <div className="lab-label">
+              <div className="lab-label lab-label--mobile-hide">
                 <span>
                   1. {products.length > 1 ? 'Select Product Name' : 'Product'}
                 </span>
@@ -248,14 +248,9 @@ export default function CategoryAtelier({
             </div>
 
             <div>
-              <div className="lab-label">
+              <div className="lab-label lab-label--mobile-hide">
                 <span>2. Select Flavour (Photo Updates Live)</span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                  {visibleFlavours.length > 3 && (
-                    <span className="mobile-swipe-hint">Swipe →</span>
-                  )}
-                  <span>{product.flavours.length} Available</span>
-                </span>
+                <span>{product.flavours.length} Available</span>
               </div>
 
               {product.id === 'spreads-and-fillings' && (
@@ -343,7 +338,9 @@ export default function CategoryAtelier({
 
                 <div>
                   <div className="lab-label">
-                    <span>3. Premix Batch Size</span>
+                    <span>
+                      <span className="desktop-step-num">3. </span>Premix Batch Size
+                    </span>
                     <strong
                       style={{ color: 'var(--brown-900)', fontSize: '0.92rem' }}
                     >
