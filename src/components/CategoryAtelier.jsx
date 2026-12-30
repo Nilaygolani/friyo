@@ -105,9 +105,9 @@ export default function CategoryAtelier({
 
   const calculatedIngredients = activeMode
     ? activeMode.ingredients.map((ing) => ({
-        name: ing.name,
-        grams: (ing.gramsPerKg * batchGrams) / 1000,
-      }))
+      name: ing.name,
+      grams: (ing.gramsPerKg * batchGrams) / 1000,
+    }))
     : [];
 
   const totalYieldGrams =
@@ -131,20 +131,20 @@ export default function CategoryAtelier({
 
       onEnquiryClick(
         `Hello Friyo! I would like to enquire about *${product.name}*` +
-          (modes.length > 1 ? ` (${activeMode.label})` : '') +
-          `.\n*Flavour:* ${trayFlavourLabel}` +
-          `\n*Sample Batch Plan:* ${formatWeight(batchGrams)} premix (${ratioSummary} → ~${formatWeight(
-            totalYieldGrams
-          )} output)` +
-          `\n\nPlease share wholesale pricing, pack sizes, and availability.`
+        (modes.length > 1 ? ` (${activeMode.label})` : '') +
+        `.\n*Flavour:* ${trayFlavourLabel}` +
+        `\n*Sample Batch Plan:* ${formatWeight(batchGrams)} premix (${ratioSummary} → ~${formatWeight(
+          totalYieldGrams
+        )} output)` +
+        `\n\nPlease share wholesale pricing, pack sizes, and availability.`
       );
       return;
     }
 
     onEnquiryClick(
       `Hello Friyo! I would like to enquire about *${product.name}*.\n` +
-        `*Selected Flavour:* ${trayFlavourLabel}\n\n` +
-        `Please share pack sizes, wholesale pricing, and sample availability.`
+      `*Selected Flavour:* ${trayFlavourLabel}\n\n` +
+      `Please share pack sizes, wholesale pricing, and sample availability.`
     );
   };
 
@@ -230,9 +230,8 @@ export default function CategoryAtelier({
                       type="button"
                       role="tab"
                       aria-selected={item.id === product.id}
-                      className={`lab-product-pill ${
-                        item.id === product.id ? 'active' : ''
-                      }`}
+                      className={`lab-product-pill ${item.id === product.id ? 'active' : ''
+                        }`}
                       onClick={() => handleProductPick(item.id)}
                     >
                       {item.name}
@@ -258,9 +257,8 @@ export default function CategoryAtelier({
                     <button
                       key={sf.id}
                       type="button"
-                      className={`mood-pill ${
-                        spreadFilter === sf.id ? 'active' : ''
-                      }`}
+                      className={`mood-pill ${spreadFilter === sf.id ? 'active' : ''
+                        }`}
                       onClick={() => setSpreadFilter(sf.id)}
                     >
                       {sf.label}
@@ -270,11 +268,9 @@ export default function CategoryAtelier({
               )}
 
               <div
-                className={`lab-flavour-strip ${
-                  visibleFlavours.length > 5 ? 'lab-flavour-strip--dense' : ''
-                } ${
-                  visibleFlavours.length > 10 ? 'lab-flavour-strip--scroll' : ''
-                }`.trim()}
+                className={`lab-flavour-strip ${visibleFlavours.length > 5 ? 'lab-flavour-strip--dense' : ''
+                  } ${visibleFlavours.length > 10 ? 'lab-flavour-strip--scroll' : ''
+                  }`.trim()}
               >
                 <button
                   type="button"
@@ -292,9 +288,8 @@ export default function CategoryAtelier({
                     <button
                       key={flv}
                       type="button"
-                      className={`swatch-pill ${
-                        selectedFlavour === flv ? 'active' : ''
-                      } ${isSugarFree ? 'sugar-free' : ''}`}
+                      className={`swatch-pill ${selectedFlavour === flv ? 'active' : ''
+                        } ${isSugarFree ? 'sugar-free' : ''}`}
                       onClick={() => handleFlavourPick(flv)}
                     >
                       <span
@@ -320,9 +315,8 @@ export default function CategoryAtelier({
                         <button
                           key={m.id}
                           type="button"
-                          className={`lab-mode-btn ${
-                            modeIdx === idx ? 'active' : ''
-                          }`}
+                          className={`lab-mode-btn ${modeIdx === idx ? 'active' : ''
+                            }`}
                           onClick={() =>
                             setModeIndexByProduct((prev) => ({
                               ...prev,
@@ -379,15 +373,12 @@ export default function CategoryAtelier({
                   </div>
 
                   <div className="lab-total-bar">
-                    <span>
-                      Estimated Prepared Yield:{' '}
-                      <strong>~{formatWeight(totalYieldGrams)}</strong>
+                    <span className="lab-total-label">
+                      Estimated Prepared Yield
                     </span>
-                    <span
-                      style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}
-                    >
-                      {activeMode.note}
-                    </span>
+                    <strong className="lab-total-val">
+                      ~{formatWeight(totalYieldGrams)}
+                    </strong>
                   </div>
                 </div>
               </>

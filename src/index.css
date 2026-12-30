@@ -695,12 +695,12 @@ a {
 .lab-shell {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
-  align-items: stretch;
+  align-items: center;
   gap: 2rem;
   background: var(--brown-900);
   color: var(--bg-white);
   border-radius: var(--radius-lg);
-  padding: 2.25rem;
+  padding: 2.5rem;
   box-shadow: var(--shadow-lg);
   border: 1px solid rgba(230, 186, 113, 0.22);
   position: relative;
@@ -722,7 +722,7 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 1.1rem;
+  gap: 1.3rem;
   position: relative;
   z-index: 2;
 }
@@ -750,16 +750,16 @@ a {
 .flavour-orb-card {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.9rem 1.1rem;
+  gap: 1.1rem;
+  padding: 1rem 1.15rem;
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .flavour-orb {
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   flex-shrink: 0;
   overflow: hidden;
@@ -790,11 +790,10 @@ a {
 
 .lab-photo-thumb {
   width: 100%;
-  flex: 1 0 auto;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  aspect-ratio: 16 / 9.8;
+  aspect-ratio: 16 / 10.5;
   position: relative;
   background: #f5f2ed;
 }
@@ -898,8 +897,6 @@ a {
   display: flex;
   gap: 0.65rem;
   flex-wrap: wrap;
-  margin-top: auto;
-  padding-top: 0.35rem;
 }
 
 .lab-actions-row .btn-primary {
@@ -911,10 +908,11 @@ a {
   background: var(--bg-white);
   color: var(--text-primary);
   border-radius: var(--radius-md);
-  padding: 1.65rem 1.75rem;
+  padding: 1.75rem;
   display: flex;
   flex-direction: column;
-  gap: 1.05rem;
+  justify-content: flex-start;
+  gap: 1.1rem;
   position: relative;
   z-index: 2;
 }
@@ -954,7 +952,7 @@ a {
 }
 
 .lab-flavour-strip.lab-flavour-strip--scroll {
-  max-height: 164px;
+  max-height: 150px;
   overflow-y: auto;
   align-content: flex-start;
   padding: 0.55rem;
@@ -1078,13 +1076,24 @@ a {
 
 .lab-total-bar {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px dashed var(--brown-300);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
+  color: var(--brown-900);
+}
+
+.lab-total-label {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.lab-total-val {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 700;
   color: var(--brown-900);
 }
 
@@ -2298,16 +2307,6 @@ a {
   .atelier-hero-grid > *,
   .lab-shell > * {
     min-width: 0;
-  }
-
-  .lab-photo-thumb {
-    flex: none;
-    min-height: 0;
-  }
-
-  .lab-actions-row {
-    margin-top: 0;
-    padding-top: 0;
   }
 
   .products-grid,
