@@ -249,7 +249,7 @@ export default function CategoryAtelier({
 
             <div>
               <div className="lab-label lab-label--mobile-hide">
-                <span>2. Select Flavour (Photo Updates Live)</span>
+                <span>2. Select Flavour</span>
                 <span>{product.flavours.length} Available</span>
               </div>
 

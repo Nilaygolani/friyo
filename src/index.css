@@ -2518,30 +2518,12 @@ a {
   }
 
   .lab-photo-thumb {
-    order: 2;
     aspect-ratio: 16 / 10;
     border-radius: 14px;
   }
 
   .flavour-orb-card {
-    order: 3;
-    padding: 0.7rem 0.88rem;
-    gap: 0.85rem;
-    border-radius: 14px;
-  }
-
-  .flavour-orb {
-    width: 54px;
-    height: 54px;
-    border-width: 2.5px;
-  }
-
-  .flavour-orb-meta strong {
-    font-size: 0.96rem;
-  }
-
-  .flavour-orb-meta span {
-    font-size: 0.78rem;
+    display: none;
   }
 
   .lab-panel {
@@ -2651,21 +2633,59 @@ a {
     font-size: 0.86rem;
   }
 
+  .lab-slider {
+    margin-top: 0.35rem;
+    min-height: 26px;
+  }
+
   .lab-results-box {
-    padding: 0.95rem;
+    padding: 0.9rem;
+    border-radius: 12px;
   }
 
   .lab-ing-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
+    gap: 0.55rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .lab-ing-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.72rem 0.85rem;
+    border-radius: 12px;
+  }
+
+  .lab-ing-item:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.76rem 0.95rem;
+    border-left: 3.5px solid var(--brown-800);
   }
 
   .lab-ing-val {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
+    line-height: 1.2;
+    margin-bottom: 0.14rem;
+  }
+
+  .lab-ing-item:first-child:nth-last-child(odd) .lab-ing-val {
+    font-size: 1.28rem;
+    margin-bottom: 0;
   }
 
   .lab-ing-name {
-    font-size: 0.78rem;
+    font-size: 0.79rem;
+    line-height: 1.3;
+  }
+
+  .lab-ing-item:first-child:nth-last-child(odd) .lab-ing-name {
+    font-size: 0.84rem;
+    color: var(--brown-800);
   }
 
   .lab-actions-row {
