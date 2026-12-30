@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Production build & Vite caches
+dist/
+dist-ssr/
+.vite/
+.cache/
+*.local
+*.tsbuildinfo
+
+# Raw source catalogue PDF & local Friyo folder
+Product Catalogue (A4).pdf
+*.pdf
+friyo/
+
+# Empty unused placeholder file
+src/components/ThreeStage.jsx
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Logs & debug output
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test, Playwright & temporary artifacts
+coverage/
+.playwright-mcp/
+tmp/
+*.tmp
+*.temp
+*.bak
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
